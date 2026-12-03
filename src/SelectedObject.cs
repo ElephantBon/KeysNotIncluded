@@ -109,5 +109,45 @@ namespace KeysNotIncluded
             go.Trigger((int)GameHashes.Cancel, null);
             return true;
         }
+
+        // ------------------------------------------------------------------ empty storage
+
+        private static DropAllWorkable SelectedDropAllWorkable()
+        {
+            var go = Selected();
+            return go != null ? go.GetComponent<DropAllWorkable>() : null;
+        }
+
+        public static bool CanEmptyStorage()
+        {
+            return SelectedDropAllWorkable() != null;
+        }
+
+        /// <summary>
+        /// Same as the Empty Storage / Cancel Empty Storage button: toggles the work errand that
+        /// empties the selected object's storage.
+        /// </summary>
+        public static bool EmptyStorage()
+        {
+            var workable = SelectedDropAllWorkable();
+            if (workable == null) return false;
+
+            var type = typeof(DropAllWorkable);
+            var isMarked = AccessTools.Method(type, "IsMarkedForDropAll", Type.EmptyTypes);
+            bool marked = isMarked != null && isMarked.Invoke(workable, null) is bool active && active;
+            if (marked)
+            {
+                var cancel = AccessTools.Method(type, "CancelDropAll", Type.EmptyTypes);
+                if (cancel == null) return false;
+                cancel.Invoke(workable, null);
+            }
+            else
+            {
+                workable.DropAll();
+            }
+
+            RefreshStatusPanel(workable.gameObject);
+            return true;
+        }
     }
 }

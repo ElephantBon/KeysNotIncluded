@@ -42,6 +42,8 @@ namespace KeysNotIncluded
                 SelectedObject.CanToggleDeconstruct, SelectedObject.ToggleDeconstruct);
             Add("CancelSelectedConstruction", "Cancel selected construction", KKeyCode.Backspace, Modifier.None,
                 SelectedObject.CanCancelConstruction, SelectedObject.CancelConstruction);
+            Add("EmptySelectedStorage", "Empty selected storage", KKeyCode.V, Modifier.None,
+                SelectedObject.CanEmptyStorage, SelectedObject.EmptyStorage);
 
             // Tools
             Add("DeconstructBackwall", "Deconstruct background buildings", KKeyCode.X, Modifier.Shift,

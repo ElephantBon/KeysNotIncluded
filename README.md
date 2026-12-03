@@ -16,12 +16,15 @@ and the game saves them with its own bindings.
 |-----------------------------------------------|-----------|----------------------------------------------|
 | Deconstruct selected (press again to cancel)  | Delete    | a building is selected                       |
 | Cancel selected construction                  | Backspace | a planned / unfinished building is selected  |
+| Empty selected storage                        | V         | an object with storage is selected           |
 | Deconstruct background buildings              | Shift+X   | always                                       |
 
 - **Deconstruct selected** does exactly what the Deconstruct button in the building's info
   panel does: it marks the building for deconstruction, and pressing it again cancels the order.
 - **Cancel selected construction** does what the Cancel button on a planned or unfinished
   building does: the order is removed and delivered materials are dropped.
+- **Empty selected storage** does what the Empty Storage / Cancel Empty Storage button in an
+  object's info panel does: it creates or cancels the duplicant work errand to empty storage.
 - **Deconstruct background buildings** picks the Deconstruct tool with its filter on the
   background layer (drywall, tempshift plates, ...), leaving any overlay first if needed. This
   is temporary: the next time you pick Deconstruct normally (X or the toolbar), it goes back to
@@ -101,6 +104,7 @@ instead of crashing if it can't find what it needs:
   invoking its widget's `onClick`, like a mouse click.
 - Deconstruct selected: `Deconstructable.OnDeconstruct` (the info panel button), falling back to
   `IsMarkedForDeconstruction` / `QueueDeconstruction` / `CancelDeconstruction`.
+- Empty selected storage: `DropAllWorkable.DropAll`.
 - Build menu overlays: `PlanScreen.ActiveCategoryToggleInfo` (fallback field `activeCategoryInfo`),
   `ToggleInfo.userData`, `OverlayModes.<Mode>.ID`.
 
@@ -109,7 +113,8 @@ Game APIs used directly (the compiler points at any that change):
 - `PlayerController.Instance.ActiveTool` / `ActivateTool`, `InterfaceTool.ActivateTool` (Harmony postfix),
   `FilteredDragTool`, `DeconstructTool.Instance`
 - `ToolMenu.Instance`, `ToolParameterMenu` (nested `FILTERLAYERS`, `ToggleState`), `MultiToggle.onClick`
-- `SelectTool.Instance.selected`, `Deconstructable`, `Constructable`, `GameHashes.Cancel`
+- `SelectTool.Instance.selected`, `Deconstructable`, `Constructable`, `GameHashes.Cancel`,
+  `DropAllWorkable`
 - `OverlayScreen.Instance.GetMode()` / `ToggleOverlay(HashedString, bool)`, `OverlayModes.None.ID`
 - `PlanScreen.Instance`, `HashedString`
 - `KScreen` (`OnKeyDown`, `Activate`), `KButtonEvent.TryConsume` / `IsAction`, `GameScreenManager.Instance.ssOverlayCanvas`
@@ -127,7 +132,7 @@ KeysNotIncluded.csproj
 src/Mod.cs                  UserMod2 entry, PLib registration, Harmony patches
 src/KeysOptions.cs          Options screen fields (config.json)
 src/Hotkeys.cs              key bindings (PLib actions) + the screen that receives key presses
-src/SelectedObject.cs       deconstruct / cancel construction of the selected object
+src/SelectedObject.cs       deconstruct / cancel / empty the selected object
 src/BackwallDeconstruct.cs  Shift+X: Deconstruct on the background layer
 src/DefaultFilters.cs       default filter per tool, applied after loading a save
 src/FilterMenu.cs           reads / selects filters in the tool filter menu
